@@ -1,0 +1,36 @@
+openapi: 3.0.0
+info:
+  title: API Personnes
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /personnes:
+    get:
+      summary: Récupérer toutes les personnes
+      responses:
+        '200':
+          description: Succès
+
+    post:
+      summary: Ajouter une personne
+      requestBody:
+        required: true
+      responses:
+        '200':
+          description: Personne ajoutée
+
+  /personnes/{id}:
+    get:
+      summary: Récupérer par ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Succès
